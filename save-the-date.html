@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Save the Date — Patricija &amp; Lovro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Jost:wght@300;400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
@@ -16,14 +16,14 @@
 }
 html,body{height:100%;overflow:hidden;}
 body{
-  font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);
+  font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);
   display:flex;align-items:center;justify-content:center;position:relative;
 }
 body.intro-active .card>*:not(.frame){animation:none;opacity:0;}
 body.intro-active .floral{opacity:0;}
 
 #intro{
-  position:fixed;inset:0;z-index:500;background:var(--cream);
+  position:fixed;inset:0;z-index:500;background:var(--paper);
   display:flex;align-items:center;justify-content:center;
   transition:opacity 1s ease,visibility 1s;
 }
@@ -49,27 +49,35 @@ body.intro-active .floral{opacity:0;}
 /* Corner florals — brighter, more present for garden feel */
 .floral{position:fixed;pointer-events:none;opacity:.72;z-index:1;transition:opacity 1.2s ease;}
 .floral.tl{top:-8rem;left:-8rem;width:min(42vw,480px);transform:rotate(0deg);}
-.floral.tr{top:-6rem;right:-10rem;width:min(38vw,440px);transform:scaleX(-1);}
+.floral.tr{top:-7rem;right:-7rem;width:min(38vw,440px);transform:scaleY(-1);opacity:.5;}
 .floral.bl{bottom:-10rem;left:-7rem;width:min(36vw,420px);transform:rotate(180deg);opacity:.5;}
 .floral.br{bottom:-8rem;right:-8rem;width:min(40vw,460px);transform:rotate(180deg) scaleX(-1);}
 
+/* Changing light in the background */
 body::before{
-  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  content:'';position:fixed;inset:-22%;z-index:0;pointer-events:none;
   background:
-    radial-gradient(ellipse 60% 50% at 14% 12%, rgba(134,144,101,.13), transparent),
-    radial-gradient(ellipse 55% 45% at 88% 86%, rgba(176,143,62,.10), transparent),
-    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(126,35,52,.03), transparent);
+    radial-gradient(ellipse 60% 44% at 18% 8%, rgba(134,144,101,.20), transparent 72%),
+    radial-gradient(ellipse 58% 42% at 86% 92%, rgba(176,143,62,.22), transparent 72%),
+    radial-gradient(ellipse 46% 42% at 50% 52%, rgba(126,35,52,.045), transparent 72%);
+  animation:lightDrift 20s ease-in-out infinite alternate;
 }
+@keyframes lightDrift{
+  0%  {transform:translate3d(-1.4%,-1%,0) scale(1.04);}
+  50% {transform:translate3d(1%,.6%,0)    scale(1.09);}
+  100%{transform:translate3d(2.4%,1.8%,0) scale(1.05);}
+}
+@media(prefers-reduced-motion:reduce){body::before{animation:none;}}
 
 .card{position:relative;z-index:10;text-align:center;padding:4rem 3rem;max-width:560px;width:90vw;}
 
 .frame{position:absolute;inset:0;pointer-events:none;}
-.frame::before,.frame::after{content:'';position:absolute;border:1px solid var(--gold);opacity:.32;}
-.frame::before{inset:0;border-radius:2px;}
-.frame::after{inset:10px;border-radius:2px;}
+.frame::before,.frame::after{content:'';position:absolute;border:1px solid var(--gold);}
+.frame::before{inset:0;opacity:.5;}
+.frame::after{inset:7px;opacity:.2;}
 
-/* Refined corner ticks */
-.corner{position:absolute;width:18px;height:18px;opacity:.55;}
+/* Corner brackets — copied from the design outline */
+.corner{position:absolute;width:16px;height:16px;opacity:1;}
 .corner::before,.corner::after{content:'';position:absolute;background:var(--gold);}
 .corner::before{width:100%;height:1px;}
 .corner::after{width:1px;height:100%;}
@@ -78,10 +86,20 @@ body::before{
 .corner.bl{bottom:18px;left:18px;} .corner.bl::before{bottom:0;left:0;} .corner.bl::after{bottom:0;left:0;}
 .corner.br{bottom:18px;right:18px;} .corner.br::before{bottom:0;right:0;} .corner.br::after{bottom:0;right:0;}
 
+/* P & L logotype — copied from the design */
+.mono{
+  width:72px;height:72px;border-radius:50%;border:1px solid rgba(176,143,62,.6);
+  display:flex;align-items:center;justify-content:center;position:relative;margin:0 auto 1.6rem;
+}
+.mono::before{content:'';position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(176,143,62,.22);}
+.mono span{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;letter-spacing:.05em;color:var(--bordo);}
+.mono em{font-style:italic;color:var(--gold);}
+
+/* "Save the Date" — font copied from the design */
 .kicker{
-  font-family:'Playfair Display',serif;font-style:italic;font-weight:500;
-  font-size:clamp(1.4rem,3.4vw,1.95rem);letter-spacing:.12em;
-  color:var(--bordo-soft);margin-bottom:2.4rem;
+  font-family:'Jost',sans-serif;font-weight:400;
+  font-size:clamp(.72rem,2.4vw,.78rem);letter-spacing:.46em;text-transform:uppercase;
+  color:#98865f;margin-bottom:2.4rem;padding-left:.46em;
 }
 .names{
   font-family:'Playfair Display',serif;font-weight:500;
@@ -109,7 +127,8 @@ body::before{
 }
 
 .card>*:not(.frame){opacity:0;transform:translateY(20px);animation:fadeUp .9s forwards;}
-.card>.kicker{animation-delay:.3s;}
+.card>.mono{animation-delay:.2s;}
+.card>.kicker{animation-delay:.35s;}
 .card>.names{animation-delay:.5s;}
 .card>.amp{animation-delay:.65s;}
 .card>.amp~.names{animation-delay:.8s;}
@@ -123,11 +142,30 @@ body::before{
   .venue{font-size:.88rem;letter-spacing:.28em;}
 }
 @media(max-width:500px){
-  .card{padding:3rem 2rem;}
-  .floral.tl{top:-6rem;left:-6rem;width:260px;}
-  .floral.tr{top:-5rem;right:-7rem;width:240px;}
-  .floral.bl{bottom:-7rem;left:-5rem;width:230px;}
-  .floral.br{bottom:-6rem;right:-6rem;width:250px;}
+  /* Expanded: the card fills the screen */
+  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;}
+  body{align-items:stretch;}
+  .card{width:100%;max-width:none;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:5rem 2.4rem;}
+
+  /* Outline inset from the screen edges */
+  .frame::before{inset:16px;}
+  .frame::after{inset:23px;}
+  .corner.tl{top:16px;left:16px;} .corner.tr{top:16px;right:16px;}
+  .corner.bl{bottom:16px;left:16px;} .corner.br{bottom:16px;right:16px;}
+
+  /* More generous spacing */
+  .mono{margin-bottom:2rem;}
+  .kicker{margin-bottom:2.8rem;}
+  .names{font-size:clamp(3.4rem,15vw,4.6rem);}
+  .amp{margin:1rem auto .7rem;}
+  .rule-wrap{margin:2.6rem auto 2.4rem;}
+  .std{margin-bottom:2.6rem;}
+  .date{margin-bottom:1.1rem;}
+
+  /* Two flowers only — white top-left, red bottom-right */
+  .floral.tr,.floral.br{display:none;}
+  .floral.tl{top:-3rem;left:-3.4rem;width:min(60vw,290px);opacity:.82;}
+  .floral.bl{left:auto;right:-3.4rem;bottom:-3.4rem;width:min(62vw,300px);transform:none;opacity:.74;}
 }
 </style>
 </head>
@@ -136,7 +174,7 @@ body::before{
 <div id="intro"><div class="intro-monogram"><span>P <em>&amp;</em> L</span></div></div>
 
 <img class="floral tl" src="assets/1.svg" alt="">
-<img class="floral tr" src="assets/2.svg" alt="">
+<img class="floral tr" src="assets/3.svg" alt="">
 <img class="floral bl" src="assets/3.svg" alt="">
 <img class="floral br" src="assets/1.svg" alt="">
 
@@ -145,6 +183,7 @@ body::before{
     <div class="corner tl"></div><div class="corner tr"></div>
     <div class="corner bl"></div><div class="corner br"></div>
   </div>
+  <div class="mono"><span>P<em>&amp;</em>L</span></div>
   <p class="kicker">Save the Date</p>
   <div class="names">Patricija</div>
   <div class="amp">&amp;</div>
