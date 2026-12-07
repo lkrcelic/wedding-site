@@ -101,6 +101,20 @@ nav{
 nav.scrolled{ background:rgba(247,238,225,.82); backdrop-filter:blur(10px); box-shadow:0 1px 0 rgba(110,31,44,.14); }
 nav .brand{ font-size:2rem; }
 
+/* Language switch: small spaced caps at the right of the bar */
+.lang{ position:absolute; right:1.6rem; top:50%; transform:translateY(-50%); display:flex; align-items:center; gap:.15rem; }
+.lang[hidden]{ display:none; }
+.lang button{
+  background:none; border:0; cursor:pointer; padding:.55rem .45rem .5rem .55rem;
+  font:500 .64rem/1 'Inter',sans-serif; letter-spacing:.2em; color:var(--muted);
+  transition:color .3s;
+}
+.lang button span{ display:block; padding-bottom:.3rem; border-bottom:1px solid transparent; transition:border-color .3s; }
+.lang button:hover{ color:var(--bordo); }
+.lang button[aria-pressed="true"]{ color:var(--bordo); }
+.lang button[aria-pressed="true"] span{ border-color:var(--gold); }
+.lang i{ width:1px; height:.75rem; background:var(--gold); opacity:.55; }
+
 /* ───────── HERO ───────── */
 .hero{
   min-height:100vh; min-height:100svh;
@@ -304,6 +318,7 @@ footer .fmeta{ font-size:.92rem; font-weight:500; letter-spacing:.3em; margin-ri
 /* ───────── RESPONSIVE ───────── */
 @media(max-width:760px){
   nav{ padding:1rem 1.15rem; }
+  .lang{ right:.7rem; }
 
   .hero{ padding:5.6rem 1.15rem 3rem; }
   .fl.f1{ top:-4.6rem; left:-3.6rem; width:min(58vw,300px); }
@@ -350,6 +365,8 @@ footer .fmeta{ font-size:.92rem; font-weight:500; letter-spacing:.3em; margin-ri
   .contacts{ gap:0 .8rem; margin-top:2rem; }
   .contact .who{ font-size:2.75rem; }
   .contact .tel{ font-size:1.08rem; letter-spacing:.06em; }
+  /* English shows the numbers with +385, a few characters longer */
+  html[lang="en"] .contact .tel{ font-size:min(1.08rem,4.5vw); letter-spacing:.03em; }
   .contact .acts{ flex-direction:column; width:100%; max-width:132px; gap:.45rem; margin-top:.95rem; }
   .contact .acts a{ padding:.6rem .5rem; font-size:.56rem; letter-spacing:.16em; text-indent:.16em; }
 
@@ -383,6 +400,11 @@ footer .fmeta{ font-size:.92rem; font-weight:500; letter-spacing:.3em; margin-ri
 
   <nav id="nav">
     <a class="brand" href="#top">P <em>&amp;</em> L</a>
+    <div class="lang" role="group" aria-label="Jezik / Language" hidden>
+      <button type="button" data-lang="hr" lang="hr" aria-label="Hrvatski"><span>HR</span></button>
+      <i aria-hidden="true"></i>
+      <button type="button" data-lang="en" lang="en" aria-label="English"><span>EN</span></button>
+    </div>
   </nav>
 
   <section class="hero" id="top">
@@ -391,19 +413,19 @@ footer .fmeta{ font-size:.92rem; font-weight:500; letter-spacing:.3em; margin-ri
       <img class="fl f2" src="assets/bouquet.webp" alt="">
     </div>
     <div class="hero-inner">
-      <img class="rings" src="assets/5.svg" alt="Vjenčano prstenje">
-      <p class="pre">Pozivamo vas na naše vjenčanje</p>
-      <h1 class="names" aria-label="Patricija Perić i Lovro Krčelić"><span>Patricija Peri<span class="dc acute">c</span></span><span class="amp">&amp;</span><span>Lovro Kr<span class="dc caron">c</span>eli<span class="dc acute">c</span></span></h1>
-      <p class="date">24. travnja 2027.</p>
-      <a href="#rsvp" class="btn"><span>Potvrdi dolazak</span></a>
-      <a href="#raspored" class="scroll-cue"><span>Više info</span><div class="stem"></div></a>
+      <img class="rings" src="assets/5.svg" alt="Vjenčano prstenje" data-t-alt="rings">
+      <p class="pre" data-t="invite">Pozivamo vas na naše vjenčanje</p>
+      <h1 class="names" aria-label="Patricija Perić i Lovro Krčelić" data-t-label="names"><span>Patricija Peri<span class="dc acute">c</span></span><span class="amp">&amp;</span><span>Lovro Kr<span class="dc caron">c</span>eli<span class="dc acute">c</span></span></h1>
+      <p class="date" data-t="date">24. travnja 2027.</p>
+      <a href="#rsvp" class="btn"><span data-t="rsvpBtn">Potvrdi dolazak</span></a>
+      <a href="#raspored" class="scroll-cue"><span data-t="more">Više info</span><div class="stem"></div></a>
     </div>
   </section>
 
   <section class="sched-sec" id="raspored">
     <div class="heading">
-      <p class="kicker" data-reveal data-d="0">Subota, 24. travnja 2027.</p>
-      <h2 data-reveal data-d=".08">Raspored dana</h2>
+      <p class="kicker" data-reveal data-d="0" data-t="day">Subota, 24. travnja 2027.</p>
+      <h2 data-reveal data-d=".08" data-t="schedule">Raspored dana</h2>
       <div class="rule" data-reveal data-d=".16"><span></span><img src="assets/5.svg" alt=""><span></span></div>
     </div>
 
@@ -422,12 +444,12 @@ footer .fmeta{ font-size:.92rem; font-weight:500; letter-spacing:.3em; margin-ri
           </svg>
         </div>
         <div class="ev-time">16:30</div>
-        <div class="ev-label">Vjenčanje</div>
-        <h3>Crkva sv. Mihaela arkanđela</h3>
+        <div class="ev-label" data-t="ceremony">Vjenčanje</div>
+        <h3 data-t="church">Crkva sv. Mihaela arkanđela</h3>
         <p>Kapucinska 47<br>Dubrava, Zagreb</p>
         <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Crkva%20sv.%20Mihaela%20arkan%C4%91ela%2C%20Kapucinska%2047%2C%20Zagreb" target="_blank" rel="noopener">
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 11s3.8-3.6 3.8-6.3A3.8 3.8 0 0 0 2.2 4.7C2.2 7.4 6 11 6 11z"/><circle cx="6" cy="4.7" r="1.3"/></svg>
-          Karta
+          <span data-t="map">Karta</span>
         </a>
       </div>
 
@@ -450,24 +472,24 @@ footer .fmeta{ font-size:.92rem; font-weight:500; letter-spacing:.3em; margin-ri
           </svg>
         </div>
         <div class="ev-time">19:00</div>
-        <div class="ev-label">Proslava</div>
-        <h3>Imanje Trajbar</h3>
+        <div class="ev-label" data-t="reception">Proslava</div>
+        <h3 data-t="venue">Imanje Trajbar</h3>
         <p>Bana J. Jelačića 199<br>Zaprešić</p>
         <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Trajbar%20Team%2C%20Ulica%20bana%20Josipa%20Jela%C4%8Di%C4%87a%20199%2C%2010290%20Zapre%C5%A1i%C4%87" target="_blank" rel="noopener">
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 11s3.8-3.6 3.8-6.3A3.8 3.8 0 0 0 2.2 4.7C2.2 7.4 6 11 6 11z"/><circle cx="6" cy="4.7" r="1.3"/></svg>
-          Karta
+          <span data-t="map">Karta</span>
         </a>
       </div>
     </div>
   </section>
 
   <section class="cd-sec" id="odbrojavanje">
-    <p class="title" data-reveal>Odbrojavamo do našeg „Da“</p>
+    <p class="title" data-reveal data-t="countdown">Odbrojavamo do našeg „Da“</p>
     <div class="cd-band" data-reveal data-d=".1">
-      <div class="cd"><span class="n" id="days">---</span><span class="l">Dana</span></div>
-      <div class="cd"><span class="n" id="hours">--</span><span class="l">Sati</span></div>
-      <div class="cd"><span class="n" id="minutes">--</span><span class="l">Minuta</span></div>
-      <div class="cd"><span class="n" id="seconds">--</span><span class="l">Sekundi</span></div>
+      <div class="cd"><span class="n" id="days">---</span><span class="l" data-t="days">Dana</span></div>
+      <div class="cd"><span class="n" id="hours">--</span><span class="l" data-t="hours">Sati</span></div>
+      <div class="cd"><span class="n" id="minutes">--</span><span class="l" data-t="minutes">Minuta</span></div>
+      <div class="cd"><span class="n" id="seconds">--</span><span class="l" data-t="seconds">Sekundi</span></div>
     </div>
   </section>
 
@@ -477,29 +499,29 @@ footer .fmeta{ font-size:.92rem; font-weight:500; letter-spacing:.3em; margin-ri
       <span class="corner tl"></span><span class="corner tr"></span>
       <span class="corner bl"></span><span class="corner br"></span>
 
-      <h2>Potvrdite <em>dolazak</em></h2>
+      <h2 data-t="rsvpTitle">Potvrdite <em>dolazak</em></h2>
       <div class="rule"><span></span><img src="assets/5.svg" alt=""><span></span></div>
       <div class="rsvp-note">
-        <p class="lead">Molimo potvrdite svoj dolazak do</p>
-        <p class="by">15. ožujka 2027.</p>
-        <p class="via">na brojeve telefona</p>
+        <p class="lead" data-t="rsvpLead">Molimo potvrdite svoj dolazak do</p>
+        <p class="by" data-t="rsvpBy">15. ožujka 2027.</p>
+        <p class="via" data-t="rsvpVia">na brojeve telefona</p>
       </div>
 
       <div class="contacts">
         <div class="contact">
           <span class="who">Patricija</span>
-          <a class="tel" href="tel:+385997593958">099 759 3958</a>
+          <a class="tel" href="tel:+385997593958" data-t="telP">099 759 3958</a>
           <div class="acts">
-            <a class="call" href="tel:+385997593958"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 3.5h3l1.6 4.1-2 1.3a11 11 0 0 0 5.3 5.3l1.3-2 4.1 1.6v3a1.8 1.8 0 0 1-1.9 1.8A15.6 15.6 0 0 1 3.4 5.4a1.8 1.8 0 0 1 1.8-1.9z"/></svg>Nazovi</a>
+            <a class="call" href="tel:+385997593958"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 3.5h3l1.6 4.1-2 1.3a11 11 0 0 0 5.3 5.3l1.3-2 4.1 1.6v3a1.8 1.8 0 0 1-1.9 1.8A15.6 15.6 0 0 1 3.4 5.4a1.8 1.8 0 0 1 1.8-1.9z"/></svg><span data-t="call">Nazovi</span></a>
             <a class="wa" href="https://wa.me/385997593958?text=Pozdrav%21%20Javljam%20se%20vezano%20uz%20dolazak%20na%20vjen%C4%8Danje." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>WhatsApp</a>
           </div>
         </div>
         <div class="contacts-div" aria-hidden="true"></div>
         <div class="contact">
           <span class="who">Lovro</span>
-          <a class="tel" href="tel:+385995713133">099 571 3133</a>
+          <a class="tel" href="tel:+385995713133" data-t="telL">099 571 3133</a>
           <div class="acts">
-            <a class="call" href="tel:+385995713133"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 3.5h3l1.6 4.1-2 1.3a11 11 0 0 0 5.3 5.3l1.3-2 4.1 1.6v3a1.8 1.8 0 0 1-1.9 1.8A15.6 15.6 0 0 1 3.4 5.4a1.8 1.8 0 0 1 1.8-1.9z"/></svg>Nazovi</a>
+            <a class="call" href="tel:+385995713133"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 3.5h3l1.6 4.1-2 1.3a11 11 0 0 0 5.3 5.3l1.3-2 4.1 1.6v3a1.8 1.8 0 0 1-1.9 1.8A15.6 15.6 0 0 1 3.4 5.4a1.8 1.8 0 0 1 1.8-1.9z"/></svg><span data-t="call">Nazovi</span></a>
             <a class="wa" href="https://wa.me/385995713133?text=Pozdrav%21%20Javljam%20se%20vezano%20uz%20dolazak%20na%20vjen%C4%8Danje." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>WhatsApp</a>
           </div>
         </div>
@@ -508,10 +530,10 @@ footer .fmeta{ font-size:.92rem; font-weight:500; letter-spacing:.3em; margin-ri
   </section>
 
   <footer id="kraj">
-    <p class="fheart" data-reveal data-d=".05">Veselimo se vašem dolasku!</p>
+    <p class="fheart" data-reveal data-d=".05" data-t="thanks">Veselimo se vašem dolasku!</p>
     <div class="fline" data-reveal data-d=".1"></div>
     <div class="fn" data-reveal data-d=".15">Patricija <span class="amp">&amp;</span> Lovro</div>
-    <p class="fmeta" data-reveal data-d=".2">24.4.2027.</p>
+    <p class="fmeta" data-reveal data-d=".2" data-t="dateShort">24.4.2027.</p>
   </footer>
 
 </div>
@@ -528,6 +550,92 @@ footer .fmeta{ font-size:.92rem; font-weight:500; letter-spacing:.3em; margin-ri
       document.body.classList.remove('intro-active');
     }, 1050);
   }, 2100);
+})();
+
+/* Language. The page is written in Croatian; English is swapped in.
+   Picked in this order:
+     1. ?lang=hr or ?lang=en in the link (to send someone a fixed language)
+     2. the guest's own earlier choice on the HR / EN switch
+     3. the browser's languages: Croatian, or Bosnian / Serbian / Montenegrin
+     4. the device's time zone: a phone set to English in Croatia (or next
+        door) still gets Croatian
+   Anyone else gets English. Nothing is looked up online: the guest's
+   location never leaves their browser. */
+(function(){
+  var EN = {
+    title:     'Patricija Perić & Lovro Krčelić — 24 April 2027',
+    rings:     'Wedding rings',
+    invite:    'We invite you to our wedding',
+    names:     'Patricija Perić and Lovro Krčelić',
+    date:      '24 April 2027',
+    rsvpBtn:   'RSVP',
+    more:      'More info',
+    day:       'Saturday, 24 April 2027',
+    schedule:  'Order of the day',
+    ceremony:  'Ceremony',
+    reception: 'Reception',
+    church:    'St. Michael the Archangel Church',
+    venue:     'Trajbar Estate',
+    map:       'Map',
+    countdown: 'Counting down to our “I do”',
+    days:      'Days',
+    hours:     'Hours',
+    minutes:   'Minutes',
+    seconds:   'Seconds',
+    rsvpTitle: 'Kindly <em>reply</em>',
+    rsvpLead:  'Please confirm your attendance by',
+    rsvpBy:    '15 March 2027',
+    rsvpVia:   'by phone or WhatsApp',
+    telP:      '+385 99 759 3958',
+    telL:      '+385 99 571 3133',
+    call:      'Call',
+    thanks:    'We look forward to seeing you!',
+    dateShort: '24.4.2027',
+    wa:        'Hi! I’m getting in touch about the wedding.'
+  };
+  var HR_LANGS = ['hr','bs','sr','sh','cnr'];
+  var HR_ZONES = ['Europe/Zagreb','Europe/Sarajevo','Europe/Belgrade','Europe/Podgorica'];
+
+  /* Every swappable piece, with its Croatian (from the page) and English text */
+  var items = [{ title:true, hr:document.title, en:EN.title }];
+  [['t',null],['tAlt','alt'],['tLabel','aria-label']].forEach(function(k){
+    var sel = '[data-' + k[0].replace(/[A-Z]/g, function(c){ return '-' + c.toLowerCase(); }) + ']';
+    document.querySelectorAll(sel).forEach(function(el){
+      items.push({ el:el, attr:k[1], hr:k[1] ? el.getAttribute(k[1]) : el.innerHTML, en:EN[el.dataset[k[0]]] });
+    });
+  });
+  document.querySelectorAll('a.wa').forEach(function(a){
+    var href = a.getAttribute('href');
+    items.push({ el:a, attr:'href', hr:href, en:href.split('?')[0] + '?text=' + encodeURIComponent(EN.wa) });
+  });
+
+  var sw = document.querySelector('.lang'), btns = sw.querySelectorAll('button');
+  function apply(lang){
+    items.forEach(function(it){
+      var v = lang === 'en' ? it.en : it.hr;
+      if(it.title) document.title = v;
+      else if(it.attr) it.el.setAttribute(it.attr, v);
+      else it.el.innerHTML = v;
+    });
+    document.documentElement.lang = lang;
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang === lang); });
+  }
+  function save(lang){ try{ localStorage.setItem('lang', lang); }catch(e){} }
+  function pick(){
+    var q = new URLSearchParams(location.search).get('lang');
+    if(q === 'hr' || q === 'en'){ save(q); return q; }
+    try{ var s = localStorage.getItem('lang'); if(s === 'hr' || s === 'en') return s; }catch(e){}
+    var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    if(langs.some(function(l){ return HR_LANGS.indexOf(l.toLowerCase().split('-')[0]) > -1; })) return 'hr';
+    try{ if(HR_ZONES.indexOf(Intl.DateTimeFormat().resolvedOptions().timeZone) > -1) return 'hr'; }catch(e){}
+    return 'en';
+  }
+
+  apply(pick());
+  sw.hidden = false;
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ save(b.dataset.lang); apply(b.dataset.lang); });
+  });
 })();
 
 /* Countdown — to the church ceremony, Zagreb time */
